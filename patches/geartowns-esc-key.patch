@@ -1,0 +1,22 @@
+From: YoshKoz <77861115+YoshKoz@users.noreply.github.com>
+Subject: [PATCH] libretro: send Escape as GT_KEY_ESCAPE instead of GT_KEY_BREAK
+
+A desktop keyboard's Escape key should reach the emulated FM Towns as ESC.
+It was mapped to BREAK, which almost no game reacts to, so Esc did nothing
+in games while the FM Towns ESC key was hidden behind the backquote key.
+
+BREAK stays available on Pause and Break, where it belongs.
+
+Applies to platforms/libretro/libretro.cpp (Geartowns 1.0.6-19-g6f153a9).
+
+--- a/platforms/libretro/libretro.cpp
++++ b/platforms/libretro/libretro.cpp
+@@ -1753,7 +1753,7 @@ static GT_Keys key_from_retro_key(unsigned keycode)
+         case RETROK_9: return GT_KEY_9;
+         case RETROK_0: return GT_KEY_0;
+         case RETROK_RETURN: return GT_KEY_RETURN;
+-        case RETROK_ESCAPE: return GT_KEY_BREAK;
++        case RETROK_ESCAPE: return GT_KEY_ESCAPE;
+         case RETROK_BACKSPACE: return GT_KEY_BACKSPACE;
+         case RETROK_TAB: return GT_KEY_TAB;
+         case RETROK_SPACE: return GT_KEY_SPACE;
