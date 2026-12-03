@@ -89,9 +89,11 @@ Redump's 2025 set does **not** contain that file; a dump that does is
 ```
 scripts/        host-side harness (launch, capture, OCR, key injection, test suite, disk tools)
 patches/        the one-line core fix, as a patch against upstream Geartowns
-docs/           runbook, findings, compatibility table
+docs/           runbook, findings, known issues, compatibility table
 data/queue.csv  the 934-title Redump work queue with per-game status
 ```
+
+**Start with [`docs/KNOWN-ISSUES.md`](docs/KNOWN-ISSUES.md)** if you want to know what is still broken (short version: no pad-to-keyboard bridge, so Shift and ESC cannot be typed on the handheld).
 
 ### Host harness
 
